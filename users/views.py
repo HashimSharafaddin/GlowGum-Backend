@@ -11,7 +11,7 @@ from util.app_constants import ErrorNumbers as errNum
 
 @api_view(['POST'])
 def register_user(request):
-    baseRequest = RequestSerializer(data=request.data['Value'])
+    # baseRequest = RequestSerializer(data=request.data['Value'])
     request_serializer = RequestSerializer(data=request.data['Value'])
 
     if not request_serializer.is_valid():
@@ -21,8 +21,6 @@ def register_user(request):
     if request_serializer['body'] is None:
         response = getResponse(err_msg='no body', err_no=errNum.exception_error_no, lang_id=1)
         return Response(data=response, status=status.HTTP_200_OK)
-
-    # if request_serializer.is_valid():
 
     else:
         request_body = request_serializer.validated_data.get('body', None)
@@ -43,7 +41,7 @@ def register_user(request):
             else:
                 return Response(getResponse(err_msg=str(serializer.errors), err_no=errNum.exception_error_no))
         except Exception as e:
-            if baseRequest.is_valid():
+            if request_serializer.is_valid():
                 return Response(getResponse(err_msg=str(e), err_no=errNum.exception_error_no))
 
 

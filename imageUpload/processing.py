@@ -1,3 +1,4 @@
+import math
 import os
 import random
 
@@ -8,11 +9,12 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import arabic_reshaper
 from bidi.algorithm import get_display
-
-from PIL import Image, ImageDraw, ImageFont
-
 from DentalApi import settings
 
+
+confidence_threshold = 0.50
+scale_factor_const=1.5
+distance_factor_const=1.23
 
 def detect_mouth_image_model(original_image_path):
     # Load YOLOv8 model
@@ -105,12 +107,11 @@ def get_class_name_report(c_name, langId):
 
 def get_class_name_labeling(c_name):
     if c_name == 'MGI1' or c_name == 'MGI2':
-        return 'Mild inflammation'
+        return 'Mild'
     if c_name == 'MGI3':
         return 'Moderate'
     elif c_name == 'MGI4':
         return 'Severe'
-        # return 'Severe'
     else:
         return c_name
 
@@ -121,7 +122,7 @@ def process_image_model(original_image_path, target_class_names=['MGI1', 'MGI2',
     if cropped_image_path is None:
         return None, None
     else:
-        confidence_threshold = 0.70
+        # confidence_threshold = 0.70
         # Load YOLOv8 model
         model = YOLO('model/best.pt')
         results = model(cropped_image_path)  # Run inference
@@ -159,6 +160,7 @@ def process_image_model(original_image_path, target_class_names=['MGI1', 'MGI2',
                         # cv2.putText(img, f"{index}", (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
 
         img = extract_and_link_circular_sorted(img, detections=detections)
+        # img = extract_and_link_circular_sorted_avoid_overlap(img, detections=detections)
 
         # Save the processed image
         processed_image_path = cropped_image_path.replace('cropped', 'processed')
@@ -220,8 +222,8 @@ def put_arabic_text(canvas, text, text_point, font_scale=0.7, font_thickness=2):
 
 # # ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 #
-#
-def extract_and_link_circular_sorted(img, detections, padding=10, scale_factor=1.5, distance_factor=1.23):
+
+def extract_and_link_circular_sorted(img, detections, padding=5, scale_factor= scale_factor_const, distance_factor= distance_factor_const):
     img_height, img_width, _ = img.shape
     num_detections = len(detections)
     if num_detections == 0:
@@ -276,7 +278,8 @@ def extract_and_link_circular_sorted(img, detections, padding=10, scale_factor=1
 
         # Calculate angle and distance
         angle = np.arctan2(dy, dx)
-        distance = radius * 0.45  # Adjust circular distance from the center
+        distance = radius * 0.50  # Adjust circular distance from the center
+        # distance = radius * 0.45  # Adjust circular distance from the center
 
         # Convert polar coordinates to Cartesian
         x = int(center_x + distance * np.cos(angle) - region_width // 2)
@@ -290,12 +293,6 @@ def extract_and_link_circular_sorted(img, detections, padding=10, scale_factor=1
         canvas[y:y + region_height, x:x + region_width] = resized_region
 
         # Draw connection line
-        # cv2.line(
-        #     canvas, (center_x + dx, center_y + dy),
-        #     (x + region_width // 2, y + region_height // 2),
-        #     (0, 0, 255), 1
-        # )
-
         cv2.line(
             canvas,
             (center_x + dx, center_y + dy),
@@ -314,7 +311,7 @@ def extract_and_link_circular_sorted(img, detections, padding=10, scale_factor=1
 
         cv2.putText(
             canvas, f"{c_name} ({detection['confidence']:.2f})",
-            text_point, cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 0), 2
+            text_point, cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 2
         )
 
     # Auto-crop to reduce canvas size
@@ -332,7 +329,6 @@ def extract_and_link_circular_sorted(img, detections, padding=10, scale_factor=1
     cropped_canvas = canvas[y:y + h, x:x + w]
 
     return cropped_canvas
-
 
 # ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 

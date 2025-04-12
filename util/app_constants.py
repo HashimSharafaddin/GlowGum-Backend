@@ -30,5 +30,6 @@ class ErrorMessages:
 
 class GnrConstants:
     arLang = '1'
+    arLang = '1'
     enLang = '2'
 
