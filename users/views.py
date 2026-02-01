@@ -11,7 +11,6 @@ from util.app_constants import ErrorNumbers as errNum
 
 @api_view(['POST'])
 def register_user(request):
-    # baseRequest = RequestSerializer(data=request.data['Value'])
     request_serializer = RequestSerializer(data=request.data['Value'])
 
     if not request_serializer.is_valid():

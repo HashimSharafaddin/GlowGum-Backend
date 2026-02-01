@@ -1,7 +1,6 @@
 import math
 import os
 import random
-
 from matplotlib import font_manager
 from ultralytics import YOLO
 import cv2
@@ -13,8 +12,8 @@ from DentalApi import settings
 
 
 confidence_threshold = 0.50
-scale_factor_const=1.5
-distance_factor_const=1.23
+scale_factor_const = 1.5
+distance_factor_const = 1.23
 
 def detect_mouth_image_model(original_image_path):
     # Load YOLOv8 model
@@ -91,7 +90,7 @@ def crop_with_padding(image, x_min, y_min, x_max, y_max, padding=20):
     return cropped_image
 
 
-# ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+# ///////////////////////////////////////////////////////////////////////////////////
 
 
 def get_class_name_report(c_name, langId):
@@ -154,13 +153,9 @@ def process_image_model(original_image_path, target_class_names=['MGI1', 'MGI2',
                         detections.append({"class_name": class_name, "confidence": confidence, "index": index,
                                            "bbox": [x1, y1, x2, y2]})
 
-                        # Draw bounding box and label
-                        # cv2.rectangle(img, (x1, y1), (x2, y2), (0, 255, 0), 2)
-                        # cv2.putText(img, f"{class_name} {confidence:.2f}", (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
-                        # cv2.putText(img, f"{index}", (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
+
 
         img = extract_and_link_circular_sorted(img, detections=detections)
-        # img = extract_and_link_circular_sorted_avoid_overlap(img, detections=detections)
 
         # Save the processed image
         processed_image_path = cropped_image_path.replace('cropped', 'processed')
@@ -346,9 +341,6 @@ def get_report(detections, languageId):
             report[class_name]["confidences"].append(detection["confidence"])
 
         # Build the full report as one string
-        lbl_health_report = 'تقرير صحة الأسنان'
-
-        # full_report = "Dental Health Report:\n"
         full_report = ""
         for class_name, details in report.items():
             count = details["count"]

@@ -7,9 +7,9 @@ from util.app_constants import GnrConstants as gnrCons
 
 # //////////////////////////// Login serializers ////////////////////////////////////
 
-class LoginRequestSerializer(serializers.Serializer):
-    username = serializers.CharField()
-    password = serializers.CharField()
+# class LoginRequestSerializer(serializers.Serializer):
+#     username = serializers.CharField()
+#     password = serializers.CharField()
 
 
 
@@ -42,18 +42,3 @@ class BaseRequestSerializer(serializers.Serializer):
 
 
 
-
-# //////////////////////////// Update serializers ////////////////////////////////////
-
-class UpdateRequestSerializer(serializers.Serializer):
-    userId = serializers.CharField()
-    userName = serializers.CharField(required=False)
-    devType = serializers.CharField(required=False)
-    langId = serializers.CharField(required=False, default=gnrCons.arLang)
-    orderBy = serializers.CharField(required=False)
-    sort = serializers.CharField(required=False)
-    rows_count = serializers.IntegerField(required=False, default=1000)
-    search_val = serializers.CharField(required=False)
-    status_flag = serializers.CharField(required=False, default='')
-    filterFields = serializers.DictField(child=serializers.CharField(), required=False)
-    excludeFields = serializers.DictField(child=serializers.CharField(), required=False)

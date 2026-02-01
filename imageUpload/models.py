@@ -1,7 +1,5 @@
 from django.db import models
 
-# Create your models here.
-
 
 class LabeledImage(models.Model):
     original_image = models.ImageField(upload_to='uploads/originals/')

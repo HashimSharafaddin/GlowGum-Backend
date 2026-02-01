@@ -10,7 +10,7 @@ from imageUpload.processing import process_image_model, get_report
 from reports.models import UploadReport
 from reports.serializer import SaveReportSerializer, UploadHistoryListSerializer
 from users.models import CustomUser
-from util.request_serializer import BaseRequestSerializer, UpdateRequestSerializer, RequestSerializer
+from util.request_serializer import RequestSerializer
 from util.response_handler import getResponse
 from util.app_constants import ErrorNumbers as errNum
 

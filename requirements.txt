@@ -1,0 +1,16 @@
+# Django & API
+Django>=4.2
+djangorestframework>=3.14
+mysqlclient>=2.2
+aiohttp>=3.9
+
+# ML & image processing
+ultralytics>=8.0
+opencv-python>=4.8
+numpy>=1.24
+Pillow>=10.0
+
+# Arabic text (reports / labels)
+arabic-reshaper>=3.0
+python-bidi>=0.4
+matplotlib>=3.7
